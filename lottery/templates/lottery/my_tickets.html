@@ -1,0 +1,15 @@
+<h1>내 복권</h1>
+
+<ul>
+    {% for item in ticket_results %}
+        <li>
+            {{ item.ticket.round.round_number }}회차:
+            {{ item.ticket.numbers }}
+            - 결과: {{ item.rank }}
+        </li>
+    {% empty %}
+        <li>구매한 복권이 없습니다.</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'lottery:index' %}">메인으로</a>

@@ -1,0 +1,37 @@
+<h1>복권 구매</h1>
+
+{% if latest_round %}
+    <p>현재 회차: {{ latest_round.round_number }}회</p>
+{% endif %}
+
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
+{% if latest_round %}
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="mode" value="auto">
+        <button type="submit">자동 번호로 구매</button>
+    </form>
+
+    <h2>수동 번호 구매</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="mode" value="manual">
+
+        <p>
+            <input type="number" name="number1" min="1" max="45" required>
+            <input type="number" name="number2" min="1" max="45" required>
+            <input type="number" name="number3" min="1" max="45" required>
+            <input type="number" name="number4" min="1" max="45" required>
+            <input type="number" name="number5" min="1" max="45" required>
+            <input type="number" name="number6" min="1" max="45" required>
+        </p>
+
+        <button type="submit">수동 번호로 구매</button>
+    </form>
+{% endif %}
+
+<a href="{% url 'lottery:index' %}">메인으로</a>

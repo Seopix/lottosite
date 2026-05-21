@@ -1,0 +1,51 @@
+<h1>Lotto 사이트</h1>
+
+{% if user.is_authenticated %}
+    <p>{{ user.username }}님 로그인 중</p>
+
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">로그아웃</button>
+    </form>
+{% else %}
+    <a href="{% url 'login' %}">로그인</a>
+{% endif %}
+
+{% if latest_round %}
+    <p>현재 회차: {{ latest_round.round_number }}회</p>
+
+    {% if latest_round.is_drawn %}
+        <p>
+            당첨번호: {{ latest_round.winning_numbers }}
+            / 보너스: {{ latest_round.bonus_number }}
+        </p>
+    {% else %}
+        <p>아직 추첨 전입니다.</p>
+    {% endif %}
+
+    <p>
+        <a href="{% url 'lottery:buy_ticket' %}">복권 구매하기</a>
+        <a href="{% url 'lottery:my_tickets' %}">내 복권 보기</a>
+    </p>
+
+    {% if user.is_staff %}
+        <h2>관리자 기능</h2>
+
+        <form method="post" action="{% url 'lottery:draw_round' latest_round.id %}">
+            {% csrf_token %}
+            <button type="submit">현재 회차 추첨하기</button>
+        </form>
+
+        <p>
+            <a href="{% url 'lottery:sales_history' %}">판매 내역 확인</a>
+            <a href="{% url 'lottery:winning_history' %}">당첨 내역 확인</a>
+            <a href="{% url 'admin:index' %}">Django 관리자</a>
+        </p>
+    {% endif %}
+{% else %}
+    <p>등록된 회차가 없습니다.</p>
+
+    {% if user.is_staff %}
+        <p><a href="{% url 'admin:index' %}">Django 관리자에서 회차 추가하기</a></p>
+    {% endif %}
+{% endif %}

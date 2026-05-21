@@ -1,0 +1,32 @@
+<h1>당첨 내역</h1>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>구매자</th>
+            <th>회차</th>
+            <th>구매 번호</th>
+            <th>당첨 번호</th>
+            <th>보너스</th>
+            <th>결과</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in ticket_results %}
+            <tr>
+                <td>{{ item.ticket.user.username }}</td>
+                <td>{{ item.ticket.round.round_number }}회차</td>
+                <td>{{ item.ticket.numbers }}</td>
+                <td>{{ item.ticket.round.winning_numbers }}</td>
+                <td>{{ item.ticket.round.bonus_number }}</td>
+                <td>{{ item.rank }}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="6">추첨 완료된 복권 내역이 없습니다.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{% url 'lottery:index' %}">메인으로</a>
